@@ -1,8 +1,14 @@
 # 升级支持核对
 
-核对日期：2026-10-30。根据本机可执行文件、命令帮助及上游文档核对。本机未安装的工具没有进行实际升级验证。
+## MiniMax Code（2026-12-04）
 
-## 本机已安装工具
+官方脚本默认把 `mcode` 安装在 `~/.minimax-code/bin/`。AIC 通过 `mcode --version` 读取当前版本，从 npm 查询 `@minimax-ai/code` 的最新稳定版。按 `u` 会调用扫描到的 `mcode update`，由 MiniMax 提示确认安装。[官方安装说明](https://github.com/MiniMax-AI/minimax-code/blob/main/docs/installation.md)
+
+在独立的安装目录中，通过 AIC 将真实的 0.8.1 升至 0.8.2，列表自动刷新后与 `mcode --version` 的结果一致。
+
+## 本机已安装工具（2026-10-30）
+
+根据本机可执行文件、命令帮助及上游文档核对。本机未安装的工具没有进行实际升级验证。
 
 | 工具 | 检测到的安装方式 | 升级入口 | 核对结果 |
 | --- | --- | --- | --- |

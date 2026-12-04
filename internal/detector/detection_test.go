@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -133,6 +134,24 @@ func TestKiroEditorDoesNotCountAsCLI(t *testing.T) {
 	t.Setenv("PATH", binDir)
 	if Detect(builtinTool(t, "Kiro CLI")).Installed {
 		t.Fatal("仅安装 kiro 编辑器命令时不应显示 Kiro CLI 已安装")
+	}
+}
+
+func TestDetectMiniMaxCode(t *testing.T) {
+	userDir := t.TempDir()
+	t.Setenv("HOME", userDir)
+	binDir := filepath.Join(userDir, ".minimax-code", "bin")
+	binaryPath := filepath.Join(binDir, "mcode")
+	writeExecutable(t, binaryPath, "test \"$1\" = '--version' && echo '0.8.1'\n")
+	t.Setenv("PATH", binDir)
+	mockVersionResponse(t, "https://registry.npmjs.org/@minimax-ai/code/latest", http.StatusOK, `{"version":"0.8.2"}`)
+
+	status := Detect(builtinTool(t, "MiniMax Code"))
+	if !status.Installed || status.BinaryPath != binaryPath || status.Version != "0.8.1" || status.LatestVersion != "0.8.2" {
+		t.Fatalf("未正确检测 MiniMax Code 的安装或版本: %+v", status)
+	}
+	if !slices.Equal(status.Tool.UpgradeCmd, []string{"mcode", "update"}) {
+		t.Fatalf("MiniMax Code 应使用自带的更新命令，实际为 %v", status.Tool.UpgradeCmd)
 	}
 }
 

@@ -34,6 +34,7 @@ The project currently focuses on common tools such as:
 - `Aider`
 - `Qwen Code`
 - `Kimi Code`
+- `MiniMax Code` (`mcode`)
 - `OpenCode`
 - `Grok Build`
 - `Cursor`
@@ -59,7 +60,7 @@ Whether you use it yourself or distribute it to others, the final entry point sh
 ### Option 1: Install with Homebrew
 
 ```bash
-brew tap xdx888999/homebrew-tap && brew install xdx888999/homebrew-tap/aic
+brew install xdx888999/tap/aic
 ```
 
 ### Option 2: Download from GitHub Releases
@@ -100,7 +101,7 @@ Make sure that directory is already in your `PATH`.
 ### Homebrew users
 
 ```bash
-brew update && brew upgrade aic
+brew update && brew upgrade xdx888999/tap/aic
 ```
 
 ### Manual install users

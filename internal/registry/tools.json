@@ -146,6 +146,22 @@
     }
   },
   {
+    "name": "MiniMax Code",
+    "binary": "mcode",
+    "upgrade_cmd": ["mcode", "update"],
+    "config_paths": ["~/.minimax/config.yaml"],
+    "current_version": {
+      "provider": "command",
+      "args": ["--version"],
+      "parse_strategy": "semver"
+    },
+    "latest_version": {
+      "provider": "npm",
+      "target": "@minimax-ai/code",
+      "parse_strategy": "semver"
+    }
+  },
+  {
     "name": "Kilo Code",
     "binary": "kilo",
     "upgrade_cmd": ["npm", "install", "-g", "@kilocode/cli@latest", "--registry=https://registry.npmjs.org"],

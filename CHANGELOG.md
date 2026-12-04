@@ -10,6 +10,12 @@
 
 ## [Unreleased]
 
+## [v0.1.9] - 2026-12-04
+
+### Added
+
+- 新增 MiniMax Code（`mcode`）检测。AIC 显示已安装版本和官方 npm 包 `@minimax-ai/code` 的最新版本，按 `u` 调用当前安装的 `mcode update`
+
 ## [v0.1.8] - 2026-11-22
 
 ### Fixed

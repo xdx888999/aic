@@ -34,6 +34,7 @@
 - `Aider`
 - `Qwen Code`
 - `Kimi Code`
+- `MiniMax Code`（`mcode`）
 - `OpenCode`
 - `Grok Build`
 - `Cursor`
@@ -61,7 +62,7 @@ aic
 ### 方式一：通过 Homebrew 安装
 
 ```bash
-brew tap xdx888999/homebrew-tap && brew install xdx888999/homebrew-tap/aic
+brew install xdx888999/tap/aic
 ```
 
 ### 方式二：从 GitHub Release 下载
@@ -102,7 +103,7 @@ go build -o aic . && mv aic /usr/local/bin/aic
 ### Homebrew 用户
 
 ```bash
-brew update && brew upgrade aic
+brew update && brew upgrade xdx888999/tap/aic
 ```
 
 ### 手动下载用户
